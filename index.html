@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Воздушная гимнастика — спорт, искусство и полёт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #f5f9ff;
+      color: #1e2b3a;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------- Навигация ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #3a5a80;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #8ab6d6;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #3a5a80;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #8ab6d6;
+      transition: width 0.3s;
+    }
+
+    nav a:hover {
+      color: #5a8ab0;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Мобильное меню */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 2px;
+      background: #3a5a80;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+
+      nav.active {
+        max-height: 500px;
+      }
+
+      nav ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+      }
+    }
+
+    /* ---------- Герой ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      background: linear-gradient(135deg, #e8f0fa 0%, #d4e4f5 50%, #b8d0e8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.4) 0%, transparent 60%);
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(2%, 2%) rotate(2deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #1e2b3a;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, #5a8ab0, #8ab6d6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #3a5a80;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .hero .subtitle {
+      font-size: 1rem;
+      color: #5a7a9a;
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, #5a8ab0, #8ab6d6);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 5px 20px rgba(90, 138, 176, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(90, 138, 176, 0.4);
+    }
+
+    /* ---------- Секции ---------- */
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section:nth-child(even) {
+      background: #fafcff;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #1e2b3a;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #5a8ab0, #8ab6d6);
+      margin: 15px auto 0;
+      border-radius: 3px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #5a7a9a;
+      font-size: 1.05rem;
+      margin-bottom: 50px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #eef4fa;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(90, 138, 176, 0.1);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      color: #3a5a80;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .card p, .card li {
+      color: #4a5a6a;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .card ul li::before {
+      content: '✦';
+      color: #8ab6d6;
+      margin-right: 10px;
+      font-size: 0.8rem;
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    /* Секция с двумя колонками */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .two-col .card {
+      height: 100%;
+    }
+
+    /* Аккордеон для элементов */
+    .accordion {
+      margin-top: 20px;
+    }
+
+    .accordion-item {
+      background: #fff;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      border: 1px solid #eef4fa;
+    }
+
+    .accordion-header {
+      padding: 20px 25px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #3a5a80;
+      transition: background 0.3s;
+      background: #fff;
+    }
+
+    .accordion-header:hover {
+      background: #f8fbff;
+    }
+
+    .accordion-header .arrow {
+      transition: transform 0.3s;
+      font-size: 1.2rem;
+      color: #8ab6d6;
+    }
+
+    .accordion-item.active .accordion-header .arrow {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      padding: 0 25px;
+    }
+
+    .accordion-item.active .accordion-body {
+      max-height: 500px;
+      padding: 0 25px 20px;
+    }
+
+    .accordion-body p {
+      color: #4a5a6a;
+      font-size: 0.95rem;
+    }
+
+    /* Список с иконками */
+    .icon-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .icon-list li {
+      background: #fff;
+      padding: 20px 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+      border: 1px solid #eef4fa;
+      color: #4a5a6a;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .icon-list li span {
+      color: #8ab6d6;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* Блок с предупреждением */
+    .warning {
+      background: #fff8f0;
+      border-left: 4px solid #e8a87c;
+      padding: 20px 25px;
+      border-radius: 10px;
+      margin: 20px 0;
+      color: #6a5a4a;
+      font-size: 0.95rem;
+    }
+
+    .warning strong {
+      color: #c07a4a;
+    }
+
+    /* Футер */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: #1e2b3a;
+      color: #a0b8d0;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #8ab6d6;
+      text-decoration: none;
+    }
+
+    /* Анимация появления */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Плавный скролл с учетом фиксированного хедера */
+    html {
+      scroll-padding-top: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= НАВИГАЦИЯ ================= -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">Воздушная <span>гимнастика</span></div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="navMenu">
+        <ul>
+          <li><a href="#about">О направлении</a></li>
+          <li><a href="#history">История</a></li>
+          <li><a href="#apparatus">Снаряды</a></li>
+          <li><a href="#elements">Элементы</a></li>
+          <li><a href="#benefits">Польза</a></li>
+          <li><a href="#safety">Безопасность</a></li>
+          <li><a href="#competitions">Соревнования</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= ГЕРОЙ ================= -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Воздушная гимнастика:<br><span>спорт, искусство и полёт</span></h1>
+      <p>История, снаряды, техника, польза и безопасность</p>
+      <p class="subtitle">Направление, объединяющее акробатику, танец, силу и артистизм</p>
+      <a href="#about" class="btn">Узнать больше</a>
+    </div>
+  </section>
+
+  <!-- ================= О НАПРАВЛЕНИИ ================= -->
+  <section id="about" class="fade-in">
+    <h2>Что такое воздушная гимнастика?</h2>
+    <p class="section-subtitle">Вид физической активности и спортивно-художественного направления, где упражнения выполняются на подвешенных снарядах</p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🎪</span>
+        <h3>Определение</h3>
+        <p>Воздушная гимнастика — это работа на снарядах, подвешенных на высоте от 2 до 10 метров, без твёрдой опоры под ногами.</p>
+        <p>Гимнаст использует силу, гибкость, координацию и чувство баланса, удерживаясь за счёт захватов, обмоток и работы мышц.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎭</span>
+        <h3>Спорт или искусство?</h3>
+        <p>Сочетает элементы акробатики, хореографии, гимнастики и театрального искусства.</p>
+        <p>В отличие от классической гимнастики, здесь важны музыка, образ, артистизм и целостность композиции. Выступление — законченный номер с драматургией и эмоцией.</p>
+        <p>Поэтому воздушную гимнастику называют «спортом с художественной душой».</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✨</span>
+        <h3>Другие названия</h3>
+        <p>Воздушная акробатика, воздушный эквилибр, танец на полотнах.</p>
+        <p>Может быть спортом, сценическим искусством, фитнесом и формой творческой самореализации.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ИСТОРИЯ ================= -->
+  <section id="history" class="fade-in">
+    <h2>История: от цирка до фитнес-студии</h2>
+    <p class="section-subtitle">Как воздушная гимнастика прошла путь от цирковых номеров до массового увлечения</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>Зарождение в цирке</h3>
+        <p>Воздушная гимнастика зародилась в цирковом искусстве и долгое время была частью профессиональных цирковых номеров.</p>
+        <p>Одной из ключевых фигур считается французский артист <strong>Жюль Леотар</strong>, который в <strong>1859 году</strong> продемонстрировал полёт на трапеции. Этот номер стал важным этапом в развитии воздушной акробатики.</p>
+        <p>Постепенно элементы воздушной гимнастики вышли за пределы цирка и стали использоваться в шоу, танцевальных постановках и фитнес-индустрии.</p>
+      </div>
+      <div class="card">
+        <h3>Появление воздушных полотен</h3>
+        <p>По одной из версий, воздушные полотна появились во французской цирковой школе в <strong>1956 году</strong>.</p>
+        <p>Позже интерес к полотнам возродился в <strong>1990-е годы</strong>, когда номера на ткани начали включать в крупные цирковые шоу. После выступлений в шоу <strong>Cirque du Soleil</strong> полотна стали одним из самых узнаваемых снарядов.</p>
+        <p>В истории направления также упоминаются китайские упражнения на подвесных ремнях — дальние прототипы воздушной гимнастики. Сегодня полотна — самый массовый снаряд в любительской и спортивной воздушной гимнастике.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= СНАРЯДЫ ================= -->
+  <section id="apparatus" class="fade-in">
+    <h2>Основные снаряды</h2>
+    <p class="section-subtitle">В современной воздушной гимнастике более 14 дисциплин и вариантов снарядов. Каждый задаёт свою технику и стиль движения</p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🧵</span>
+        <h3>Воздушные полотна</h3>
+        <p>Две длинные ленты ткани, закреплённые в верхней точке. Ширина — 1–1,5 м, длина зависит от высоты зала.</p>
+        <p>Изготавливаются из прочного нейлона с добавлением эластана, выдерживают высокие нагрузки.</p>
+        <p>Гимнаст использует обмотки, захваты и упоры для статичных и динамичных элементов: подъёмов, переворотов, срывов, вращений, балансов и размоток.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⭕</span>
+        <h3>Воздушное кольцо (люра)</h3>
+        <p>Металлический обруч диаметром около 1 метра, подвешенный на одной или двух точках.</p>
+        <p>Изготавливается из стали или алюминиевого сплава, часто имеет покрытие для лучшего сцепления.</p>
+        <p>На кольце выполняются статичные позы внутри и снаружи, перехваты, вращения и балансы. Требует координации, точности и чувства пространства. Часто используется в сценических номерах.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎠</span>
+        <h3>Трапеция и гамак</h3>
+        <p><strong>Трапеция</strong> — классический цирковой снаряд: перекладина на тросах. Бывает статичной или «летающей» для динамичных трюков.</p>
+        <p><strong>Воздушный гамак (петли)</strong> — U-образно подвешенная ткань, создающая дополнительную поддержку. Считается более доступным для начинающих и людей с ограниченной подвижностью.</p>
+        <p>На гамаке выполняются мягкие перекаты, висы, балансы и растяжки.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔗</span>
+        <h3>Другие снаряды</h3>
+        <p><strong>Воздушные ремни (стропы)</strong> — две петли, похожие на стропы парашюта. На них выполняются силовые элементы, висы, обмотки и динамичные переходы.</p>
+        <p><strong>Канат</strong> используется для лазания, обмоток, висов и вращений.</p>
+        <p>В профессиональных номерах встречаются оригинальные снаряды: рамки, кубы, подвесные мачты и авторские конструкции.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЭЛЕМЕНТЫ ================= -->
+  <section id="elements" class="fade-in">
+    <h2>Техника и элементы</h2>
+    <p class="section-subtitle">От базовых висов до сложных трюков — обучение строится от простого к сложному</p>
+    <div class="accordion">
+      <div class="accordion-item active">
+        <div class="accordion-header">
+          <span>Классификация элементов</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p><strong>Базовые элементы:</strong> простые висы, захваты, обмотки, статичные позы и безопасные размотки.</p>
+          <p><strong>Переходные элементы:</strong> перекаты, скручивания, смены уровней высоты и переходы между позициями.</p>
+          <p><strong>Силовые трюки:</strong> подъёмы без помощи ног, удержания на одной руке, сложные балансы.</p>
+          <p><strong>Динамичные элементы:</strong> срывы, падения с размоткой, раскачивания и перелёты.</p>
+          <p>Обучение строится от простого к сложному: сначала безопасность и база, затем сила, координация и сложные комбинации.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-header">
+          <span>Самые зрелищные и сложные элементы</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <p>На полотнах одним из самых сложных элементов считается <strong>тройное сальто с размоткой</strong>. Такой элемент требует идеального расчёта скорости, высоты, момента раскрытия ткани и положения тела.</p>
+          <p>На кольце сложными считаются серии переворотов с перехватами одной рукой и удержания с минимальной поддержкой.</p>
+          <p>В профессиональных номерах встречаются контролируемые падения с размоткой, групповые синхронные трюки и сложные балансы.</p>
+          <p>Сложные элементы допускаются только после устойчивого освоения базы и под контролем тренера.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПОЛЬЗА ================= -->
+  <section id="benefits" class="fade-in">
+    <h2>Польза воздушной гимнастики</h2>
+    <p class="section-subtitle">Комплексное развитие тела и психики</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>Для тела</h3>
+        <ul>
+          <li>Развивает силу всех групп мышц, особенно корпуса, плечевого пояса, рук и ног.</li>
+          <li>Улучшает гибкость и подвижность суставов: растяжение происходит под весом собственного тела.</li>
+          <li>Тренирует координацию, баланс и вестибулярный аппарат, улучшает осанку и походку.</li>
+          <li>Укрепляет связки и суставы при правильной технике и постепенности.</li>
+          <li>За тренировку расходуется примерно 300–500 ккал в зависимости от интенсивности и веса.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Для психики и развития</h3>
+        <ul>
+          <li>Помогает снимать стресс: концентрация на элементе отвлекает от повседневных проблем.</li>
+          <li>Способствует выбросу эндорфинов, улучшению настроения и сна.</li>
+          <li>Для детей формирует правильную осанку, координацию, ритмичность и дисциплину.</li>
+          <li>Преодоление страха высоты и освоение новых элементов укрепляют уверенность в себе.</li>
+          <li>Взрослые отмечают рост выносливости, телесной осознанности и эмоциональную разгрузку.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРОТИВОПОКАЗАНИЯ И ВОЗРАСТ ================= -->
+  <section id="contraindications" class="fade-in">
+    <h2>Противопоказания и возраст</h2>
+    <p class="section-subtitle">Важно учитывать состояние здоровья и возрастные особенности</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>Противопоказания и ограничения</h3>
+        <div class="warning">
+          <strong>Абсолютные:</strong> обострения сердечно-сосудистых заболеваний, тяжёлая гипертония, недавние инфаркты и инсульты.
+        </div>
+        <p><strong>Требуют осторожности:</strong> грыжи межпозвоночных дисков, протрузии, остеопороз и заболевания суставов.</p>
+        <p>При беременности занятия возможны только по согласованию с врачом и с корректировкой программы.</p>
+        <p>Перед началом занятий важно пройти консультацию врача, особенно при наличии хронических заболеваний. Безопасность зависит не только от здоровья, но и от квалификации тренера и качества снарядов.</p>
+      </div>
+      <div class="card">
+        <h3>С какого возраста можно начинать?</h3>
+        <p><strong>Оптимальный возраст для детей — 6–8 лет.</strong> В этом возрасте организм обладает природной гибкостью, а суставы легче адаптируются к нагрузкам.</p>
+        <p><strong>Взрослые могут начинать в любом возрасте</strong> при отсутствии серьёзных противопоказаний.</p>
+        <p>Для новичков важнее не возраст, а постепенность, регулярность и грамотный тренер.</p>
+        <p>Детские группы обычно делятся по возрасту и уровню подготовки, чтобы нагрузка соответствовала возможностям.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= БЕЗОПАСНОСТЬ И ЭКИПИРОВКА ================= -->
+  <section id="safety" class="fade-in">
+    <h2>Безопасность и экипировка</h2>
+    <p class="section-subtitle">Основа всех занятий воздушной гимнастикой</p>
+    <div class="two-col">
+      <div class="card">
+        <h3>Техника безопасности</h3>
+        <ul>
+          <li>Перед каждым занятием проверяется надёжность подвески, карабинов, вертлюгов и состояние полотен.</li>
+          <li>При работе на высоте от 2 метров обязательна страховка: маты, лонжа, сетка или опытный пассировщик.</li>
+          <li>Нельзя выполнять сложные элементы без разминки и без разрешения тренера.</li>
+          <li>Важно соблюдать дисциплину, не отвлекаться и не мешать другим занимающимся.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Экипировка и подготовка</h3>
+        <ul>
+          <li>Одежда должна быть облегающей, без свободных деталей, молний и застёжек.</li>
+          <li>Украшения — крупные серьги, цепочки, браслеты — перед занятием обязательно снимаются.</li>
+          <li>Обувь зависит от формата занятия: часто тренируются босиком или в специальных мягких чешках.</li>
+          <li>Перед работой на снаряде обязательна разминка: суставы и мышцы должны быть разогреты.</li>
+          <li>Длинные волосы лучше собрать, чтобы они не мешали захватам и не цеплялись за снаряд.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= СОРЕВНОВАНИЯ ================= -->
+  <section id="competitions" class="fade-in">
+    <h2>Соревнования и уровни мастерства</h2>
+    <p class="section-subtitle">Воздушная гимнастика — не только искусство, но и спорт</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Дисциплины и категории</h3>
+        <p>Соревнования проводятся по дисциплинам: воздушные полотна, кольцо, гамак, оригинальные снаряды.</p>
+        <p>Участники делятся по возрасту, полу и уровню подготовки.</p>
+        <p>В любительских соревнованиях важны техника, артистизм, композиция и безопасность.</p>
+        <p>В профессиональных категориях оценивается сложность элементов, чистота исполнения и целостность номера.</p>
+      </div>
+      <div class="card">
+        <h3>Уровни мастерства</h3>
+        <p>Внутренние уровни мастерства помогают постепенно переходить от базы к соревновательным программам.</p>
+        <p>Разрядная система стимулирует спортсменов к регулярным тренировкам и участию в соревнованиях.</p>
+        <p>В классификационных программах младших разрядов действуют ограничения на самые сложные и отрывные элементы — это сделано для постепенного и безопасного роста мастерства.</p>
+      </div>
+      <div class="card">
+        <h3>Россия и мир</h3>
+        <p>В России воздушная гимнастика активно развивается: проводятся фестивали, чемпионаты и соревнования.</p>
+        <p>Международный фестиваль «Трапеция» в Москве собирал более 200 гимнастов из разных стран.</p>
+        <p>На фестивалях устанавливаются рекорды, например одновременное участие 54 человек в воздушном номере.</p>
+        <p>Открываются студии для детей и взрослых, проводятся пробные занятия и мастер-классы. Воздушная гимнастика становится всё более доступной и популярной.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЗАКЛЮЧЕНИЕ ================= -->
+  <section id="conclusion" class="fade-in">
+    <h2>Заключение</h2>
+    <p class="section-subtitle">Синтез спорта и искусства, доступный людям разного возраста</p>
+    <div class="cards">
+      <div class="card" style="grid-column: 1 / -1; text-align: center;">
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto 20px;">
+          Воздушная гимнастика развивает силу, гибкость, координацию и артистизм.
+          Она доступна при грамотном подходе и соблюдении безопасности.
+        </p>
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto 20px;">
+          Главные принципы: постепенность, дисциплина, квалифицированный тренер и проверенный снаряд.
+          За лёгкостью и красотой полёта стоят системные тренировки, уважение к технике безопасности и труд.
+        </p>
+        <p style="font-size: 1.1rem; max-width: 800px; margin: 0 auto; font-weight: 600; color: #3a5a80;">
+          Воздушная гимнастика даёт возможность укрепить тело, раскрыть творческий потенциал и почувствовать свободу в воздухе.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФУТЕР ================= -->
+  <footer>
+    <p>© 2025 Воздушная гимнастика. Спорт, искусство и полёт.</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;">Информационный сайт. Перед началом занятий проконсультируйтесь с врачом и тренером.</p>
+  </footer>
+
+  <!-- ================= СКРИПТЫ ================= -->
+  <script>
+    // Мобильное меню
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Закрытие меню при клике на ссылку
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+
+    // Аккордеон
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const isActive = item.classList.contains('active');
+        // Закрыть все
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+        // Открыть текущий, если был закрыт
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Анимация появления при скролле
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Плавный скролл для всех якорных ссылок
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const headerHeight = document.querySelector('header').offsetHeight;
+          const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
